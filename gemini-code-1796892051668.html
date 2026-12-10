@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DUNE-STRIKE // Totally Legit Strategic Mischief Command</title>
+  <style>
+    :root {
+      --sand-light: #f6e7c6;
+      --sand-mid: #e2be83;
+      --sand-dark: #b98246;
+      --terracotta: #9c4a27;
+      --oasis-teal: #1b6b63;
+      --gold: #e5b338;
+      --ink: #2c1b10;
+      --cream: #fff9eb;
+      --danger: #b8292f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(229, 179, 56, 0.35), transparent 40%),
+        radial-gradient(circle at 85% 10%, rgba(156, 74, 39, 0.22), transparent 45%),
+        linear-gradient(180deg, #f8ecd2 0%, #ebd09d 55%, #d9ae6c 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated desert dunes & drifting sand motes */
+    .dune-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .dune {
+      position: absolute;
+      left: -10%;
+      width: 120%;
+      border-radius: 60% 40% 0 0 / 100% 100% 0 0;
+      opacity: 0.45;
+    }
+
+    .dune-1 {
+      bottom: -30px;
+      height: 180px;
+      background: #cf9655;
+      animation: driftSlow 14s ease-in-out infinite alternate;
+    }
+
+    .dune-2 {
+      bottom: -50px;
+      height: 140px;
+      background: #b7793a;
+      animation: driftSlow 19s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes driftSlow {
+      0% { transform: translateX(-2%) skewX(-1deg); }
+      100% { transform: translateX(2%) skewX(1deg); }
+    }
+
+    .sand-particle {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(156, 74, 39, 0.35);
+      animation: blowSand linear infinite;
+    }
+
+    @keyframes blowSand {
+      0% { transform: translate(-5vw, 0) scale(0.8); opacity: 0; }
+      15% { opacity: 0.8; }
+      85% { opacity: 0.8; }
+      100% { transform: translate(105vw, -35px) scale(1.2); opacity: 0; }
+    }
+
+    /* Geometric Arabesque / Mashrabiya top border */
+    .arabesque-bar {
+      height: 14px;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          var(--oasis-teal) 0px,
+          var(--oasis-teal) 10px,
+          var(--gold) 10px,
+          var(--gold) 20px,
+          var(--terracotta) 20px,
+          var(--terracotta) 30px
+        );
+      border-bottom: 2px solid var(--ink);
+      position: relative;
+      z-index: 2;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 20px 60px;
+    }
+
+    /* Header */
+    header {
+      background: var(--cream);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 18px 22px;
+      box-shadow: 0 8px 0 var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(1.4rem, 3.2vw, 2.3rem);
+      letter-spacing: 0.04em;
+      color: var(--terracotta);
+      text-shadow: 2px 2px 0 var(--gold);
+    }
+
+    .brand-sub {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      color: var(--oasis-teal);
+      font-weight: 700;
+    }
+
+    .status-pill {
+      background: var(--oasis-teal);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 2px solid var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      animation: pulseBadge 2.4s ease-in-out infinite;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #6eff9d;
+      box-shadow: 0 0 8px #6eff9d;
+    }
+
+    @keyframes pulseBadge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    /* Main grid */
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .grid-main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--cream);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 7px 0 var(--ink);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      border-bottom: 2px dashed var(--sand-dark);
+      padding-bottom: 8px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+
+    /* Map container */
+    .map-stage {
+      position: relative;
+      background: linear-gradient(180deg, #b8e2e6 0%, #d8eff1 65%, #f3dfb6 100%);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: crosshair;
+      user-select: none;
+    }
+
+    svg.world-map {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .continent {
+      fill: #dfb272;
+      stroke: #6e4722;
+      stroke-width: 1.5;
+      transition: fill 0.2s ease, transform 0.2s ease;
+    }
+
+    .continent:hover {
+      fill: #e89e52;
+    }
+
+    .target-pin {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .target-pin:hover {
+      transform: scale(1.18);
+    }
+
+    .target-ring {
+      fill: none;
+      stroke: var(--danger);
+      stroke-width: 2;
+      animation: pingRing 1.8s infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes pingRing {
+      0% { transform: scale(0.7); opacity: 1; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    /* Flying rocket & explosion */
+    .warhead {
+      position: fixed;
+      font-size: 28px;
+      pointer-events: none;
+      z-index: 40;
+      filter: drop-shadow(0 3px 4px rgba(0,0,0,0.35));
+      transition: transform 0.08s linear;
+    }
+
+    .blast-cloud {
+      position: fixed;
+      pointer-events: none;
+      z-index: 45;
+      transform: translate(-50%, -50%) scale(0.2);
+      animation: boomPop 0.95s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+      text-align: center;
+    }
+
+    @keyframes boomPop {
+      0% { transform: translate(-50%, -50%) scale(0.2) rotate(-12deg); opacity: 1; }
+      55% { transform: translate(-50%, -50%) scale(1.35) rotate(8deg); opacity: 1; }
+      100% { transform: translate(-50%, -65%) scale(1.65) rotate(0deg); opacity: 0; }
+    }
+
+    /* Mascot card */
+    .mascot-box {
+      text-align: center;
+      background: linear-gradient(180deg, #fff4d8 0%, #f5dba5 100%);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .speech-bubble {
+      background: #ffffff;
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: 0.05em;
+      color: var(--terracotta);
+      margin-bottom: 10px;
+      box-shadow: 0 4px 0 var(--ink);
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .screaming {
+      animation: mascotShake 0.14s infinite;
+      color: var(--danger) !important;
+      background: #fff0f0 !important;
+    }
+
+    @keyframes mascotShake {
+      0% { transform: translate(-2px, 1px) rotate(-1.5deg); }
+      50% { transform: translate(2px, -1px) rotate(1.5deg); }
+      100% { transform: translate(-1px, -2px) rotate(-1deg); }
+    }
+
+    .mascot-svg {
+      width: 148px;
+      height: 148px;
+      transition: transform 0.25s ease;
+    }
+
+    .mascot-bounce {
+      animation: camelHop 0.45s ease infinite alternate;
+    }
+
+    @keyframes camelHop {
+      0% { transform: translateY(0) scale(1, 1); }
+      100% { transform: translateY(-10px) scale(1.04, 0.96); }
+    }
+
+    /* Controls */
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    select, input[type="range"] {
+      width: 100%;
+    }
+
+    select {
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 2px solid var(--ink);
+      background: #fff;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .btn-launch {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #fff;
+      background: linear-gradient(180deg, #d9383f 0%, #9e1b22 100%);
+      border: 3px solid var(--ink);
+      border-radius: 12px;
+      box-shadow: 0 5px 0 var(--ink);
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .btn-launch:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-launch:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .btn-secondary {
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: var(--gold);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Log feed */
+    .log-box {
+      margin-top: 18px;
+      background: #23160d;
+      color: #ffe8b8;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-family: "Courier New", monospace;
+      font-size: 0.88rem;
+      max-height: 210px;
+      overflow-y: auto;
+      box-shadow: 0 6px 0 var(--ink);
+    }
+
+    .log-entry {
+      padding: 5px 0;
+      border-bottom: 1px dashed rgba(255, 232, 184, 0.22);
+    }
+
+    .log-entry:last-child {
+      border-bottom: none;
+    }
+
+    .disclaimer {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: #5c3a1e;
+      background: rgba(255, 249, 235, 0.78);
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(44, 27, 16, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <div class="arabesque-bar"></div>
+
+  <div class="dune-backdrop" id="duneBackdrop">
+    <div class="dune dune-1"></div>
+    <div class="dune dune-2"></div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div>
+        <h1 class="brand-title">🐫 DUNE-STRIKE COMMAND</h1>
+        <p class="brand-sub">100% Satirical Desert Mischief • Confetti &amp; Camel-Powered Payload Division</p>
+      </div>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>OASIS DEFCON: EXTRA SPICY</span>
+      </div>
+    </header>
+
+    <div class="grid-main">
+      <!-- World Map Section -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">🗺️ Interactive Globe of Mild Inconveniences</h2>
+          <button class="btn-secondary" id="randomStrikeBtn" type="button">🎲 Surprise Me</button>
+        </div>
+        <p style="margin: 0 0 10px; font-size: 0.9rem;">
+          Click any glowing target pin—or click anywhere on the map—to dispatch a completely harmless satirical "nuke" (payload: glitter, hummus, and dramatic sound effects).
+        </p>
+
+        <div class="map-stage" id="mapStage">
+          <svg class="world-map" id="worldSvg" viewBox="0 0 1000 500" role="img" aria-label="Stylized satirical world map">
+            <!-- Latitude / Longitude grid -->
+            <g stroke="rgba(27, 107, 99, 0.16)" stroke-width="1">
+              <line x1="0" y1="100" x2="1000" y2="100" />
+              <line x1="0" y1="200" x2="1000" y2="200" />
+              <line x1="0" y1="300" x2="1000" y2="300" />
+              <line x1="0" y1="400" x2="1000" y2="400" />
+              <line x1="200" y1="0" x2="200" y2="500" />
+              <line x1="400" y1="0" x2="400" y2="500" />
+              <line x1="600" y1="0" x2="600" y2="500" />
+              <line x1="800" y1="0" x2="800" y2="500" />
+            </g>
+
+            <!-- Stylized Continents -->
+            <!-- North America -->
+            <path class="continent" d="M 95,85 L 255,70 L 295,120 L 250,185 L 210,225 L 165,215 L 125,165 Z" />
+            <!-- South America -->
+            <path class="continent" d="M 235,245 L 305,255 L 345,310 L 310,415 L 265,455 L 245,365 Z" />
+            <!-- Europe -->
+            <path class="continent" d="M 445,85 L 555,78 L 575,135 L 525,165 L 455,155 Z" />
+            <!-- Africa & Arabia -->
+            <path class="continent" d="M 445,175 L 585,172 L 635,225 L 595,355 L 535,395 L 485,325 L 430,245 Z" />
+            <!-- Asia -->
+            <path class="continent" d="M 580,78 L 830,75 L 885,155 L 820,245 L 710,255 L 625,205 Z" />
+            <!-- Australia -->
+            <path class="continent" d="M 765,325 L 875,320 L 890,395 L 795,415 L 755,375 Z" />
+
+            <!-- Target Pins -->
+            <g id="targetPins"></g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Mascot & Launch Controls -->
+      <aside class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">🐪 Signature Mascot</h2>
+          <button class="btn-secondary" id="screamBtn" type="button">📢 Scream Now</button>
+        </div>
+
+        <div class="mascot-box">
+          <div class="speech-bubble" id="mascotBubble">ALLAHU AKBAR!!</div>
+
+          <!-- Playful Desert Camel Mascot -->
+          <svg class="mascot-svg mascot-bounce" id="mascotSvg" viewBox="0 0 180 180" aria-label="Cartoon desert camel mascot">
+            <!-- Sunburst -->
+            <circle cx="90" cy="90" r="76" fill="#ffe49e" stroke="#b98246" stroke-width="2" stroke-dasharray="6 5" />
+            <!-- Camel Body & Hump -->
+            <path d="M 42,126 Q 55,76 82,84 Q 98,52 122,84 Q 146,88 148,128 Z" fill="#c98744" stroke="#2c1b10" stroke-width="3.5" />
+            <!-- Keffiyeh / Headscarf -->
+            <path d="M 118,52 L 154,58 L 160,86 L 122,82 Z" fill="#fff9eb" stroke="#2c1b10" stroke-width="3" />
+            <path d="M 120,56 L 152,61 M 121,65 L 155,70 M 122,74 L 157,79" stroke="#b8292f" stroke-width="2.2" />
+            <!-- Agal (black cord) -->
+            <ellipse cx="138" cy="54" rx="16" ry="4" fill="#2c1b10" />
+            <!-- Camel Face -->
+            <ellipse cx="136" cy="68" rx="15" ry="12" fill="#d99854" stroke="#2c1b10" stroke-width="3" />
+            <!-- Expressive Eyes -->
+            <circle cx="132" cy="64" r="3.5" fill="#2c1b10" />
+            <circle cx="143" cy="64" r="3.5" fill="#2c1b10" />
+            <!-- Wide Open Screaming Mouth -->
+            <ellipse cx="138" cy="74" rx="7" ry="5.5" fill="#7d161b" stroke="#2c1b10" stroke-width="2.5" />
+            <!-- Tiny comical rocket on back -->
+            <rect x="76" y="54" width="22" height="10" rx="4" transform="rotate(-18 87 59)" fill="#1b6b63" stroke="#2c1b10" stroke-width="2" />
+            <polygon points="97,52 106,53 99,60" fill="#e5b338" stroke="#2c1b10" stroke-width="1.5" />
+          </svg>
+        </div>
+
+        <div class="controls-stack">
+          <div>
+            <label for="targetSelect">Select Target Zone:</label>
+            <select id="targetSelect"></select>
+          </div>
+
+          <div>
+            <label for="spiceRange">Dramatic Drama Level: <span id="spiceVal">85%</span></label>
+            <input id="spiceRange" type="range" min="10" max="100" value="85" />
+          </div>
+
+          <button class="btn-launch" id="launchBtn" type="button">🚀 LAUNCH COMICAL NUKE</button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Mission Log -->
+    <div class="log-box" id="missionLog" aria-live="polite">
+      <div class="log-entry">[SYSTEM] Dune-Strike online. No real weapons exist here—only dramatic sound effects and pixel confetti.</div>
+    </div>
+
+    <div class="disclaimer">
+      <strong>Satire Notice:</strong> This single-file page is a lighthearted parody/joke website using cartoon visuals and harmless animations. It does not depict real violence or real weaponry.
+    </div>
+  </div>
+
+  <script>
+    const targets = [
+      { id: "ny", name: "New York (Pigeon HQ)", x: 255, y: 155, joke: "Carpet-bombed with extra-large bagels and taxi honks." },
+      { id: "lon", name: "London (Tea & Drizzle)", x: 465, y: 112, joke: "Neutralized with 400 tons of Earl Grey and polite apologies." },
+      { id: "riy", name: "Riyadh (Dune Central)", x: 605, y: 215, joke: "Hit by a precision strike of dates, karak tea, and desert breeze." },
+      { id: "tok", name: "Tokyo (Neon Arcade)", x: 845, y: 168, joke: "Vaporized into retro 8-bit chiptunes and ramen steam." },
+      { id: "rio", name: "Rio (Samba Coast)", x: 325, y: 345, joke: "Struck by a tactical wave of carnival feathers and maracas." },
+      { id: "syd", name: "Sydney (Harbor Kangaroos)", x: 855, y: 382, joke: "Obliterated with boomerangs that immediately came back." }
+    ];
+
+    const pinsGroup = document.getElementById("targetPins");
+    const targetSelect = document.getElementById("targetSelect");
+    const mapStage = document.getElementById("mapStage");
+    const worldSvg = document.getElementById("worldSvg");
+    const mascotBubble = document.getElementById("mascotBubble");
+    const mascotSvg = document.getElementById("mascotSvg");
+    const missionLog = document.getElementById("missionLog");
+    const spiceRange = document.getElementById("spiceRange");
+    const spiceVal = document.getElementById("spiceVal");
+
+    // Spawn drifting desert sand motes
+    const backdrop = document.getElementById("duneBackdrop");
+    for (let i = 0; i < 18; i++) {
+      const mote = document.createElement("div");
+      mote.className = "sand-particle";
+      mote.style.top = `${Math.random() * 85}%`;
+      mote.style.animationDuration = `${7 + Math.random() * 9}s`;
+      mote.style.animationDelay = `${-Math.random() * 10}s`;
+      backdrop.appendChild(mote);
+    }
+
+    // Populate target pins & dropdown
+    targets.forEach((t, idx) => {
+      const opt = document.createElement("option");
+      opt.value = t.id;
+      opt.textContent = `${t.name}`;
+      if (idx === 2) opt.selected = true;
+      targetSelect.appendChild(opt);
+
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      g.setAttribute("class", "target-pin");
+      g.setAttribute("transform", `translate(${t.x}, ${t.y})`);
+      g.innerHTML = `
+        <circle class="target-ring" cx="0" cy="0" r="10"></circle>
+        <circle cx="0" cy="0" r="6" fill="#b8292f" stroke="#fff9eb" stroke-width="2"></circle>
+        <text x="10" y="4" font-size="11" font-weight="800" fill="#2c1b10">${t.name.split(" ")[0]}</text>
+      `;
+      g.addEventListener("click", (e) => {
+        e.stopPropagation();
+        targetSelect.value = t.id;
+        const rect = mapStage.getBoundingClientRect();
+        const px = rect.left + (t.x / 1000) * rect.width;
+        const py = rect.top + (t.y / 500) * rect.height;
+        launchStrike({ label: t.name, joke: t.joke, clientX: px, clientY: py });
+      });
+      pinsGroup.appendChild(g);
+    });
+
+    spiceRange.addEventListener("input", () => {
+      spiceVal.textContent = `${spiceRange.value}%`;
+    });
+
+    function triggerMascotScream(customText = "ALLAHU AKBAR!!") {
+      mascotBubble.textContent = customText;
+      mascotBubble.classList.add("screaming");
+      mascotSvg.classList.add("mascot-bounce");
+      clearTimeout(triggerMascotScream._timer);
+      triggerMascotScream._timer = setTimeout(() => {
+        mascotBubble.classList.remove("screaming");
+      }, 1400);
+    }
+
+    function appendLog(msg) {
+      const div = document.createElement("div");
+      div.className = "log-entry";
+      const time = new Date().toLocaleTimeString([], { hour12: false });
+      div.textContent = `[${time}] ${msg}`;
+      missionLog.prepend(div);
+    }
+
+    function launchStrike({ label, joke, clientX, clientY }) {
+      const shouts = [
+        "ALLAHU AKBAR!!",
+        "ALLAHU AKBAR!! 🚀🐪",
+        "ALLAHU AKBAR!! SANDSTORM INBOUND!",
+        "ALLAHU AKBAR!! MAXIMUM DRAMA!"
+      ];
+      triggerMascotScream(shouts[Math.floor(Math.random() * shouts.length)]);
+
+      // Create flying rocket from mascot/button area toward target screen coords
+      const rocket = document.createElement("div");
+      rocket.className = "warhead";
+      rocket.textContent = "🚀";
+      const startX = window.innerWidth * 0.72;
+      const startY = window.innerHeight * 0.45;
+      rocket.style.left = `${startX}px`;
+      rocket.style.top = `${startY}px`;
+      document.body.appendChild(rocket);
+
+      const duration = 620;
+      const startTime = performance.now();
+
+      function step(now) {
+        const p = Math.min(1, (now - startTime) / duration);
+        const ease = 1 - Math.pow(1 - p, 2);
+        const curX = startX + (clientX - startX) * ease;
+        const curY = startY + (clientY - startY) * ease - Math.sin(p * Math.PI) * 90;
+        const angle = Math.atan2(clientY - startY, clientX - startX) * (180 / Math.PI) + 45;
+        rocket.style.left = `${curX}px`;
+        rocket.style.top = `${curY}px`;
+        rocket.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`;
+
+        if (p < 1) {
+          requestAnimationFrame(step);
+        } else {
+          rocket.remove();
+          spawnExplosion(clientX, clientY, label, joke);
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function spawnExplosion(x, y, label, joke) {
+      const boom = document.createElement("div");
+      boom.className = "blast-cloud";
+      boom.style.left = `${x}px`;
+      boom.style.top = `${y}px`;
+      boom.innerHTML = `
+        <div style="font-size: 54px; line-height: 1;">💥🎉</div>
+        <div style="background:#fff9eb;border:2px solid #2c1b10;padding:3px 8px;border-radius:8px;font-weight:900;font-size:12px;white-space:nowrap;">
+          ${label}
+        </div>
+      `;
+      document.body.appendChild(boom);
+      setTimeout(() => boom.remove(), 980);
+
+      appendLog(`STRIKE ON ${label.toUpperCase()}: ${joke}`);
+    }
+
+    // Click anywhere on map
+    mapStage.addEventListener("click", (e) => {
+      const rect = mapStage.getBoundingClientRect();
+      const relX = Math.round(((e.clientX - rect.left) / rect.width) * 1000);
+      const relY = Math.round(((e.clientY - rect.top) / rect.height) * 500);
+      launchStrike({
+        label: `Sector (${relX}, ${relY})`,
+        joke: "Hit by a stray camel-launched glitter bomb in open waters/dunes.",
+        clientX: e.clientX,
+        clientY: e.clientY
+      });
+    });
+
+    // Launch button
+    document.getElementById("launchBtn").addEventListener("click", () => {
+      const chosen = targets.find((t) => t.id === targetSelect.value) || targets[0];
+      const rect = mapStage.getBoundingClientRect();
+      const px = rect.left + (chosen.x / 1000) * rect.width;
+      const py = rect.top + (chosen.y / 500) * rect.height;
+      launchStrike({ label: chosen.name, joke: chosen.joke, clientX: px, clientY: py });
+    });
+
+    // Random strike button
+    document.getElementById("randomStrikeBtn").addEventListener("click", () => {
+      const t = targets[Math.floor(Math.random() * targets.length)];
+      targetSelect.value = t.id;
+      const rect = mapStage.getBoundingClientRect();
+      const px = rect.left + (t.x / 1000) * rect.width;
+      const py = rect.top + (t.y / 500) * rect.height;
+      launchStrike({ label: t.name, joke: t.joke, clientX: px, clientY: py });
+    });
+
+    // Mascot scream button
+    document.getElementById("screamBtn").addEventListener("click", () => {
+      triggerMascotScream("ALLAHU AKBAR!! 🐪🔥");
+      appendLog("Mascot yelled 'ALLAHU AKBAR!' across the desert dunes with zero casualties.");
+    });
+  </script>
+</body>
+</html>
